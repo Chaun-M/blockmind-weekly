@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue 011 — They Let You Build It First | BlockMind Weekly</title>
+<meta name="description" content="The digital dollar was supposed to free you from the banks. Congress just passed a law saying only banks can issue it. BlockMind Weekly — Issue 011.">
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="They Let You Build It First — BlockMind Weekly">
+<meta name="twitter:description" content="The digital dollar was supposed to free you from the banks. Congress just passed a law saying only banks can issue it.">
+<meta name="twitter:image" content="https://fascinating-peony-ae5064.netlify.app/og-image.jpg">
+<!-- Open Graph (LinkedIn, iMessage, everywhere else) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="They Let You Build It First — BlockMind Weekly">
+<meta property="og:description" content="The digital dollar was supposed to free you from the banks. Congress just passed a law saying only banks can issue it.">
+<meta property="og:image" content="https://fascinating-peony-ae5064.netlify.app/og-image.jpg">
+<meta property="og:url" content="https://fascinating-peony-ae5064.netlify.app">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Barlow:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #0A0A0A;
+    --white:   #FFFFFF;
+    --sienna:  #C14B2A;
+    --muted:   rgba(255,255,255,0.45);
+    --rule:    rgba(255,255,255,0.12);
+    --max:     720px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── MASTHEAD ─── */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--black);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 24px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .masthead-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .masthead-brand .block {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .masthead-brand .mind {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sienna);
+  }
+
+  .masthead-issue {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 24px 64px;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    z-index: 0;
+    opacity: 0.55;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0.65) 40%, rgba(10,10,10,0.3) 100%),
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(193,75,42,0.22) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero > *:not(.hero-bg) { position: relative; z-index: 2; }
+
+  /* ─── VISUAL BREAK ─── */
+  .vis-break {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .vis-break img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+    opacity: 0.7;
+  }
+
+  .vis-break-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 24px;
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 100%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    max-width: calc(var(--max) + 48px);
+    margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    .vis-break img { height: 320px; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sienna);
+    margin-bottom: 24px;
+  }
+
+  .hero-rule {
+    width: 40px;
+    height: 2px;
+    background: var(--sienna);
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 10vw, 96px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+    max-width: 720px;
+    margin-bottom: 28px;
+  }
+
+  .hero-title em {
+    color: var(--sienna);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 48px;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .hero-meta-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--sienna);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 28px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.35;
+  }
+
+  .hero-scroll span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 48px;
+    background: var(--white);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.35; transform: scaleY(1); }
+    50% { opacity: 0.7; transform: scaleY(1.1); }
+  }
+
+  /* ─── ARTICLE ─── */
+  .article-wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 80px 24px 120px;
+  }
+
+  .lede {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 300;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 48px;
+    border-left: 2px solid var(--sienna);
+    padding-left: 24px;
+  }
+
+  p {
+    font-size: clamp(15px, 1.8vw, 17px);
+    line-height: 1.78;
+    color: rgba(255,255,255,0.78);
+    margin-bottom: 28px;
+  }
+
+  /* ─── PULL QUOTES ─── */
+  .pull {
+    margin: 56px 0;
+    padding: 0;
+    position: relative;
+  }
+
+  .pull::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--sienna);
+  }
+
+  .pull-text {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 4vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+    padding-left: 28px;
+    margin-bottom: 0;
+  }
+
+  /* ─── SIGNAL CALLOUT ─── */
+  .signal {
+    margin: 56px 0;
+    background: rgba(193,75,42,0.08);
+    border: 1px solid rgba(193,75,42,0.25);
+    padding: 32px;
+  }
+
+  .signal-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--sienna);
+    margin-bottom: 16px;
+  }
+
+  .signal-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(15px, 2vw, 18px);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--white);
+    margin-bottom: 0;
+  }
+
+  /* ─── WHAT THEY'RE DOING BOX ─── */
+  .moves {
+    margin: 56px 0;
+    padding: 0;
+  }
+
+  .moves-header {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .move-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .move-num {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--sienna);
+    padding-top: 2px;
+  }
+
+  .move-content {}
+
+  .move-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .move-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+
+  /* ─── SECTION DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 56px 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .divider-mark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ─── CLOSER ─── */
+  .closer {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .closer-statement {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .closer-statement em {
+    color: var(--sienna);
+    font-style: normal;
+  }
+
+  .closer-body {
+    font-size: clamp(15px, 1.8vw, 17px);
+    line-height: 1.78;
+    color: rgba(255,255,255,0.78);
+    margin-bottom: 0;
+  }
+
+  .signature {
+    display: inline-block;
+    margin-top: 48px;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  .signature span {
+    color: var(--sienna);
+  }
+
+  /* ─── FOOTNOTES / ACTION ─── */
+  .action-box {
+    margin-top: 80px;
+    padding: 40px;
+    border: 1px solid var(--rule);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .action-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--sienna);
+    margin-bottom: 20px;
+  }
+
+  .action-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .action-items li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.72);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .action-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--sienna);
+    font-size: 12px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    border-top: 1px solid var(--rule);
+    padding: 40px 24px;
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-meta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--sienna);
+    width: 0%;
+    z-index: 200;
+    transition: width 0.1s linear;
+  }
+
+  /* ─── READING TIME BADGE ─── */
+  .reading-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(193,75,42,0.15);
+    border: 1px solid rgba(193,75,42,0.3);
+    padding: 5px 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sienna);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .hero { padding: 0 20px 56px; min-height: 85vh; }
+    .article-wrap { padding: 56px 20px 80px; }
+    .signal { padding: 24px 20px; }
+    .action-box { padding: 28px 20px; }
+    .footer { padding: 32px 20px; }
+    .masthead { padding: 0 20px; }
+  }
+
+  /* ─── FADE IN ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progress"></div>
+
+<!-- Masthead -->
+<header class="masthead">
+  <div class="masthead-brand">
+    <span class="block">BlockMind</span>
+    <span class="mind">Weekly</span>
+  </div>
+  <span class="masthead-issue">Issue 011 &nbsp;·&nbsp; May 2026</span>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <img class="hero-bg" src="img-cover.jpg" alt="">
+  <div class="hero-eyebrow">Promise vs. Power</div>
+  <div class="hero-rule"></div>
+  <h1 class="hero-title">They Let You<br><em>Build It</em><br>First</h1>
+  <p class="hero-sub">The digital dollar was supposed to free you from the banks.</p>
+  <div class="hero-meta">
+    <span class="hero-meta-item">BlockMind Weekly</span>
+    <div class="hero-meta-dot"></div>
+    <span class="hero-meta-item">Issue 011</span>
+    <div class="hero-meta-dot"></div>
+    <span class="reading-badge">4 min read</span>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- Article Body -->
+<article class="article-wrap">
+
+  <p class="lede fade-in">A law just passed in Washington. On the surface it's about stablecoins — a type of digital currency designed to always be worth exactly one dollar. Not Bitcoin, which swings wildly. Not Ethereum. A digital dollar. Stable. Predictable. Built specifically to move money without needing a bank involved.</p>
+
+  <p class="fade-in">The new law says only banks can issue them now.</p>
+
+  <div class="pull fade-in">
+    <p class="pull-text">The digital currency built to work around banks can now only be created by a bank.</p>
+  </div>
+
+  <p class="fade-in">Read that again. If you're a company like Tether or Circle — two of the biggest stablecoin issuers in the world — you either become a federally chartered bank, get acquired by one, or you shut down. Those are the options. Get down, or pack it up and ship out.</p>
+
+  <p class="fade-in">Here's what I kept coming back to when I understood what was happening. The banking system didn't panic when crypto first showed up. Why would they? Bitcoin was swinging from sixty thousand dollars to forty thousand in the same month. Regular people weren't using it to pay bills or send rent money. There was so much skepticism around it that the establishment probably watched and waited, not sure if it would last.</p>
+
+</article>
+
+<!-- Visual Break: The Institution -->
+<div class="vis-break">
+  <img src="img-bank.jpg" alt="Grand marble hall with trading screens" style="object-position: center 20%;">
+  <div class="vis-break-caption">The institution was always watching</div>
+</div>
+
+<article class="article-wrap" style="padding-top: 64px;">
+
+  <div class="signal fade-in">
+    <div class="signal-label">The Signal</div>
+    <p class="signal-text">Stablecoins were different. A digital dollar that moves instantly across borders, no bank fees, no minimum balance required. That was a real threat. That was the chicken sandwich.</p>
+  </div>
+
+  <p class="fade-in">And the moment the burger joint sees chicken working, you already know what comes next. They didn't fight it. They made their own version and made sure they were the only ones allowed to serve it. That's not panic. Honestly? That's a smart move. You just need to know what game is being played.</p>
+
+  <div class="divider fade-in">
+    <div class="divider-line"></div>
+    <span class="divider-mark">Personal</span>
+    <div class="divider-line"></div>
+  </div>
+
+</article>
+
+<!-- Visual Break: The Cord -->
+<div class="vis-break">
+  <img src="img-cord.jpg" alt="Tangled cords with glowing cut ends" style="object-position: center center;">
+  <div class="vis-break-caption">You cut the cord. They kept the internet.</div>
+</div>
+
+<article class="article-wrap" style="padding-top: 64px;">
+
+  <p class="fade-in">Here's the version of this story I've lived. A few years ago, cutting the cord felt like freedom. Ditch the cable company, grab a couple streaming services, save some money, watch what you want when you want. That gassed me up. And for a minute, it was everything it promised to be.</p>
+
+  <p class="fade-in">But slowly, without any big announcement, the prices started climbing. Disney Plus. Hulu. Netflix. YouTube TV. Sling. Now you're paying for four, five, six different services and the bill looks a lot like what cable used to cost. And here's the part the cable companies knew the whole time — you cut their cable, but you still needed their internet to stream anything. They never actually lost you. They just let you feel like you got away for a while.</p>
+
+  <div class="pull fade-in">
+    <p class="pull-text">Crypto is that story. The exit door was real. The promise was real. But the infrastructure was always there.</p>
+  </div>
+
+  <p class="fade-in">The people who built it believed in it. But the financial rails, the clearing houses, the regulatory frameworks — that was always there. And the people who own it were always watching.</p>
+
+  <div class="divider fade-in">
+    <div class="divider-line"></div>
+    <span class="divider-mark">The Three Moves</span>
+    <div class="divider-line"></div>
+  </div>
+
+</article>
+
+<!-- Visual Break: The Road -->
+<div class="vis-break">
+  <img src="img-road.jpg" alt="Aerial highway interchange under construction at night" style="object-position: center 40%;">
+  <div class="vis-break-caption">They're building the road before you need to drive on it</div>
+</div>
+
+<article class="article-wrap" style="padding-top: 64px;">
+
+  <p class="fade-in">What makes this feel different from a regular power move is what's happening at the same time. Three things, all moving together.</p>
+
+  <div class="moves fade-in">
+    <div class="moves-header">What they're doing while you're watching</div>
+    <div class="move-item">
+      <div class="move-num">01</div>
+      <div class="move-content">
+        <div class="move-title">The GENIUS Act</div>
+        <p class="move-desc">Only federally chartered banks can issue stablecoins. Tether, Circle — get down or get out. The digital dollar just became the bank's territory.</p>
+      </div>
+    </div>
+    <div class="move-item">
+      <div class="move-num">02</div>
+      <div class="move-content">
+        <div class="move-title">SEC + CFTC Joint Framework</div>
+        <p class="move-desc">A first-ever joint regulatory classification for crypto assets — written without the builders in the room. The rules exist now. They're just not for you.</p>
+      </div>
+    </div>
+    <div class="move-item">
+      <div class="move-num">03</div>
+      <div class="move-content">
+        <div class="move-title">DTC Blockchain Pilot</div>
+        <p class="move-desc">Wall Street's own clearing house — the company that processes every stock trade in America — is quietly building its own blockchain. They're not joining crypto. They're building the road before everyone needs to drive on it.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="fade-in">This is happening while cash is already disappearing. The penny is gone. The dime might be next. More and more transactions are card, tap, transfer. The physical dollar is fading. Whoever controls the digital dollar controls everything. The banks understand that. The question is whether the rest of us are paying attention.</p>
+
+  <div class="divider fade-in">
+    <div class="divider-line"></div>
+    <span class="divider-mark">The Individual</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="fade-in">Until I started digging into this, I didn't know any of it was happening. That's how power moves at this scale work — they don't come with press releases. They happen in bill language and regulatory frameworks and pilot programs while everything else has your attention.</p>
+
+  <p class="fade-in">So what does the regular person do? The one sending money home to family every week, paying fees every time. The one who heard "crypto" and felt that pull — the idea that there was a system being built that finally worked for them instead of against them.</p>
+
+  <div class="closer">
+
+    <!-- Closer Visual -->
+    <div class="vis-break" style="margin-bottom: 48px; border-radius: 0;">
+      <img src="img-feet.jpg" alt="Boots at water's edge at night" style="height: 60vh; object-position: center 60%;">
+      <div class="vis-break-caption">The future is beneath our feet and it's moving</div>
+    </div>
+
+    <h2 class="closer-statement fade-in">You don't panic.<br>You <em>start paying</em><br>attention.</h2>
+    <p class="closer-body fade-in">You can convert dollars into stablecoins today — USDC, USDT, each worth exactly one dollar, just digital. You're not betting on price swings. You're learning how the system works before the system becomes unavoidable. Dip your toe in the pool. See how it feels. Because the shift is already underway. It's just not evenly announced.</p>
+
+    <div class="action-box fade-in">
+      <div class="action-label">Start Here</div>
+      <ul class="action-items">
+        <li>Look up USDC or USDT — these are the two main stablecoins. Both worth $1. Neither one is Bitcoin.</li>
+        <li>Coinbase, Kraken, or your bank's app may already support them. You don't need a lot to start learning.</li>
+        <li>Follow what the GENIUS Act requires going forward — who gets licensed, who gets acquired, who exits.</li>
+        <li>Watch the DTC blockchain pilot timeline. When Wall Street's rails go live, the shift accelerates fast.</li>
+      </ul>
+    </div>
+
+    <p class="fade-in" style="margin-top: 32px; font-size: clamp(16px, 2vw, 19px); font-weight: 300; color: rgba(255,255,255,0.85); line-height: 1.65;">The future is beneath our feet and it's moving.</p>
+    <p class="fade-in" style="margin-top: 8px; font-size: clamp(16px, 2vw, 19px); font-weight: 300; color: rgba(255,255,255,0.85);">Get ready.</p>
+
+    <div class="signature fade-in"><span>—</span> BlockMind</div>
+  </div>
+
+</article>
+
+<!-- Footer -->
+<footer class="footer">
+  <span class="footer-brand">BlockMind Weekly</span>
+  <span class="footer-meta">Issue 011 &nbsp;·&nbsp; Promise vs. Power &nbsp;·&nbsp; May 2026</span>
+</footer>
+
+<script>
+  // ─── SCROLL PROGRESS ───
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = window.scrollY;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    progress.style.width = pct + '%';
+  });
+
+  // ─── FADE IN ON SCROLL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
